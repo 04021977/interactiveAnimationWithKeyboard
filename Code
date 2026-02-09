@@ -1,0 +1,65 @@
+<!--com as setas do teclado posso mexer o quadrado vermelho-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Keyboard Controlled Animation</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+    }
+    #box {
+      width: 50px;
+      height: 50px;
+      background-color: red;
+      position: absolute;
+      top: 50vh;
+      left: 50vw;
+      translate: -50% -50%;
+    }
+  </style>
+</head>
+<body>
+  <div id="box"></div>
+
+  <script>
+    const box = document.getElementById('box');
+    let positionX = 0;
+    let positionY = 0;
+    const speed = 2;
+
+    const keys = {
+      ArrowUp: false, ArrowDown: false, ArrowLeft: false, ArrowRight: false,
+      w: false, a: false, s: false, d: false
+    };
+
+    document.addEventListener('keydown', function(event) {
+      console.log('keydown:', event.key); // TESTE
+      if (keys.hasOwnProperty(event.key)) {
+        keys[event.key] = true;
+        event.preventDefault();
+      }
+    });
+
+    document.addEventListener('keyup', function(event) {
+      console.log('keyup:', event.key); // TESTE
+      if (keys.hasOwnProperty(event.key)) {
+        keys[event.key] = false;
+      }
+    });
+
+    function animate() {
+      if (keys.ArrowUp || keys.w) positionY -= speed;
+      if (keys.ArrowDown || keys.s) positionY += speed;
+      if (keys.ArrowLeft || keys.a) positionX -= speed;
+      if (keys.ArrowRight || keys.d) positionX += speed;
+
+      box.style.transform = `translate(${positionX}px, ${positionY}px)`;
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
